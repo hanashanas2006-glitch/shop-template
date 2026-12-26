@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ============ LINK PREVIEW: edit these lines for each shop ============
+       WhatsApp, Facebook and Instagram read these WITHOUT running JavaScript,
+       so config.js cannot fill them in.
+       og:url   = your shop's address
+       og:image = full https address of a 1200 x 630 JPG or PNG           -->
+  <title>Island Pantry | Order on WhatsApp</title>
+  <meta name="description" content="Good things from Sri Lanka. Browse the shop and order on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Island Pantry">
+  <meta property="og:title" content="Island Pantry | Order on WhatsApp">
+  <meta property="og:description" content="Good things from Sri Lanka. Browse the shop and order on WhatsApp.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- ======================== END LINK PREVIEW ======================== -->
+
+  <meta name="theme-color" content="#0f5c4c">
+  <link rel="icon" href="data:,">
+
+  <style>
+    :root {
+      --theme: #0f5c4c;
+      --theme-stripe: #276d5e;
+      --on-theme: #ffffff;
+      --page: #f4f6f5;
+      --card: #ffffff;
+      --ink: #18211d;
+      --muted: #56625c;
+      --line: #dce2df;
+      --order: #0f7a3d;
+      --order-hover: #0b6331;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+    a { color: inherit; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+    /* Header: a striped shop awning with a scalloped edge */
+    .awning {
+      position: relative;
+      color: var(--on-theme);
+      background: repeating-linear-gradient(90deg, var(--theme) 0 24px, var(--theme-stripe) 24px 48px);
+      padding: 22px 0 16px;
+    }
+    .awning::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 100%;
+      height: 12px;
+      background:
+        radial-gradient(circle at 12px 0, var(--theme) 11.5px, transparent 12px) 0 0 / 48px 12px repeat-x,
+        radial-gradient(circle at 12px 0, var(--theme-stripe) 11.5px, transparent 12px) 24px 0 / 48px 12px repeat-x;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      flex: none;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: #fff;
+      color: #18211d;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { font-size: clamp(1.5rem, 6vw, 2.25rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+    .tagline { margin-top: 3px; font-size: 0.95rem; }
+
+    /* Search and category pills stay on screen while scrolling */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--page);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      margin-top: 12px;
+    }
+    #search {
+      width: 100%;
+      height: 46px;
+      padding: 0 16px;
+      border: 1px solid #b9c3be;
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 16px; /* 16px stops iPhones zooming in */
+    }
+    .pills { display: flex; gap: 8px; overflow-x: auto; padding: 10px 3px 3px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: none;
+      min-height: 36px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .pill[aria-pressed="true"] { background: var(--theme); border-color: var(--theme); color: var(--on-theme); }
+
+    main.wrap { flex: 1; padding-top: 14px; padding-bottom: 36px; }
+    .grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .photo { position: relative; aspect-ratio: 1; background: #e8ecea; }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      position: absolute;
+      left: 8px; top: 8px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #e2f5e9;
+      color: #0a5a2c;
+    }
+    .badge.out { background: #fde8e6; color: #96190f; }
+    .card.sold-out .photo img { filter: grayscale(1); opacity: 0.6; }
+    .info { flex: 1; display: flex; flex-direction: column; gap: 5px; padding: 10px; }
+    .name { font-size: 0.95rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+    .price { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+    .desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    .actions { margin-top: auto; padding-top: 6px; display: grid; gap: 6px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      line-height: 1.2;
+    }
+    .btn.order { background: var(--order); color: #fff; }
+    .btn.order:hover { background: var(--order-hover); }
+    .btn.order:disabled { background: #e3e7e5; color: #56625c; cursor: not-allowed; }
+    .btn.share { min-height: 36px; background: transparent; border-color: var(--line); font-weight: 600; }
+    .btn.share:hover { border-color: var(--ink); }
+
+    .skeleton { aspect-ratio: 3 / 5; border-radius: 14px; background: #e6ebe9; }
+    .empty { text-align: center; padding: 48px 12px; color: var(--muted); }
+    .empty .btn { margin: 14px auto 0; padding: 6px 20px; background: var(--card); border-color: var(--line); color: var(--ink); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    footer { background: var(--ink); color: #eef2f0; padding: 28px 0 32px; font-size: 0.92rem; }
+    footer h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    footer p { margin-bottom: 6px; white-space: pre-line; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; }
+    .links a { padding: 6px 0; font-weight: 600; text-underline-offset: 3px; }
+    footer :focus-visible { outline-color: #fff; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: calc(100% - 28px);
+      padding: 11px 18px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid #fff;
+      font-size: 0.9rem;
+      z-index: 10;
+    }
+    .toast:empty { display: none; }
+
+    @media (min-width: 720px) {
+      .wrap { padding: 0 24px; }
+      .grid { gap: 18px; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); }
+      .info { padding: 14px; }
+      .btn { font-size: 0.9rem; }
+      #search { max-width: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="awning">
+    <div class="wrap brand">
+      <div class="logo" id="logo" aria-hidden="true"></div>
+      <div>
+        <h1 id="shop-name"></h1>
+        <p class="tagline" id="tagline"></p>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <label class="sr-only" for="search">Search products</label>
+      <input id="search" type="search" placeholder="Search products" autocomplete="off">
+      <div class="pills" id="pills" role="group" aria-label="Filter by category"></div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <noscript><p class="empty">Please turn on JavaScript to see the products.</p></noscript>
+    <p class="sr-only" id="count" role="status"></p>
+    <div class="grid" id="grid">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </div>
+    <div class="empty" id="empty" hidden>
+      <p id="empty-text"></p>
+      <button type="button" class="btn" id="reset">Show all products</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <h2 id="footer-name"></h2>
+      <p id="address"></p>
+      <p id="hours"></p>
+      <div class="links" id="links"></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
